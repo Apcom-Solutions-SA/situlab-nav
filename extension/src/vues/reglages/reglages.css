@@ -1,0 +1,80 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 APCOM Solutions SA */
+
+body {
+  display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; font-size: 14px;
+  background:
+    radial-gradient(900px 340px at 62% -120px, color-mix(in srgb, var(--accent) 18%, transparent), transparent),
+    var(--fond);
+}
+nav { padding: 26px 14px; border-right: 1px solid var(--trait); display: grid; gap: 4px; align-content: start; }
+nav .marque { display: flex; align-items: center; gap: 10px; padding: 0 10px 20px; font-size: 16px; font-weight: 650; }
+nav .marque img { width: 26px; height: 26px; }
+nav a {
+  display: flex; align-items: center; gap: 11px; padding: 9px 11px; border-radius: 9px;
+  color: var(--texte-doux); text-decoration: none; transition: background var(--vif), color var(--vif);
+}
+nav a:hover { color: var(--texte); background: var(--relief); }
+nav a[aria-current] { color: var(--texte); background: var(--relief); box-shadow: inset 2px 0 0 var(--accent); }
+main { padding: 34px 40px 60px; max-width: 940px; display: grid; gap: 16px; align-content: start; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -.01em; }
+.carte { padding: 20px; }
+.carte h2 { font-size: 15px; }
+
+.parcours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.jalon { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--trait); background: var(--surface); color: var(--texte-faible); }
+.jalon b { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+.jalon i { font: 600 11px/20px var(--mono); width: 20px; text-align: center; border-radius: 50%; border: 1px solid var(--trait-fort); }
+.jalon.fait { color: var(--texte-doux); }
+.jalon.fait i { background: var(--vert); border-color: var(--vert); color: var(--accent-encre); }
+.jalon.courant { color: var(--texte); border-color: var(--accent); box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 18%, transparent); }
+.jalon.courant i { border-color: var(--accent); color: var(--accent); }
+
+.etat { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.etat .texte { flex: 1; min-width: 240px; }
+.carte .etat h2, .carte.etat h2 { font-size: 17px; font-weight: 620; }
+.anneau {
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: var(--teinte);
+  border: 2px solid var(--teinte); box-shadow: var(--lueur);
+}
+.anneau.cherche { border-style: dashed; animation: tourner 6s linear infinite; }
+.anneau.cherche svg { animation: tourner 6s linear infinite reverse; }
+@keyframes tourner { to { transform: rotate(1turn); } }
+.code { display: flex; gap: 8px; margin: 16px 0 8px; }
+.code span {
+  width: 46px; height: 58px; display: grid; place-items: center; font: 600 28px var(--mono);
+  background: var(--creux); border: 1px solid var(--trait-fort); border-radius: 10px;
+}
+.code span:nth-child(4) { margin-left: 14px; }
+
+.champ { display: grid; gap: 5px; max-width: 340px; }
+.champ input, .filtre {
+  height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait-fort); background: var(--creux);
+}
+.filtre { width: 260px; }
+.outils { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+.liste { display: grid; }
+.liste li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  padding: 11px 4px; border-top: 1px solid var(--trait);
+}
+.liste li:first-child { border-top: 0; }
+.liste .robot { width: 34px; height: 34px; box-shadow: none; }
+.liste .robot svg { width: 20px; height: 20px; }
+.liste .nom { font: 600 13px var(--mono); overflow-wrap: anywhere; }
+.liste time { font: 12px var(--mono); color: var(--texte-faible); min-width: 84px; }
+.liste .temoin { font-size: 0; }
+.vide { padding: 26px 4px; color: var(--texte-doux); text-align: center; }
+.legende { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 20px; }
+.legende li { display: flex; gap: 12px; align-items: center; }
+.legende .robot { width: 34px; height: 34px; box-shadow: none; }
+.legende .robot svg { width: 20px; height: 20px; }
+
+@media (max-width: 760px) {
+  body { grid-template-columns: 1fr; }
+  nav { grid-auto-flow: column; padding: 10px; border: 0; border-bottom: 1px solid var(--trait); overflow: auto; }
+  nav .marque { display: none; }
+  main { padding: 22px 16px; }
+  .parcours { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 APCOM Solutions SA */
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(110% 220px at 50% -50px, color-mix(in srgb, var(--ambre) 24%, transparent), transparent),
+    var(--fond);
+}
+main { display: grid; gap: 14px; padding: 20px; }
+.tete { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.tete h1 { font-size: 17px; font-weight: 650; line-height: 1.3; }
+.cible { display: grid; gap: 8px; }
+.cible .adresse { font: 600 14px/1.45 var(--mono); overflow-wrap: anywhere; max-height: 5.8em; overflow: auto; }
+.cible dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; }
+.cible dt { color: var(--texte-faible); }
+.cible dd { margin: 0; overflow-wrap: anywhere; }
+.choix-multiples { display: grid; gap: 12px; }
+.reponses { display: grid; gap: 8px; }
+.compte { height: 3px; border-radius: 3px; background: var(--trait); overflow: hidden; }
+.compte i { display: block; height: 100%; background: var(--ambre); transform-origin: left; }
+.reste { display: flex; justify-content: space-between; }

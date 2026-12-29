@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 APCOM Solutions SA */
+
+body {
+  width: 392px;
+  background:
+    radial-gradient(120% 180px at 50% -40px, color-mix(in srgb, var(--accent) 20%, transparent), transparent),
+    var(--fond);
+}
+header { display: flex; align-items: center; gap: 9px; padding: 14px 16px 10px; }
+header img { width: 22px; height: 22px; }
+header strong { font-size: 14px; font-weight: 650; flex: 1; }
+main { display: grid; gap: 10px; padding: 2px 12px 12px; }
+main > section:empty { display: none; }
+footer { display: flex; gap: 2px; padding: 6px 10px; border-top: 1px solid var(--trait); }
+.identite { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.identite .hote { font: 600 14px/1.3 var(--mono); overflow-wrap: anywhere; }
+.identite p { color: var(--texte-doux); }
+.projet { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--texte-faible); }
+.formulaire { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--trait); }
+.options { display: grid; gap: 9px; margin: 10px 0 12px; }
+.erreur { color: var(--rouge); margin-top: 8px; }
+.travail > .rangee { margin-bottom: 10px; }
+.travail .titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.travail .bilan { margin-top: 10px; }
+.travail .avis { margin-top: 10px; }

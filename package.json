@@ -1,0 +1,29 @@
+{
+  "name": "situlab-nav",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "APCOM Solutions SA",
+  "description": "Extension SituLab pour Chromium",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "controle": "npm run types && npm run lint && npm test",
+    "types": "tsc",
+    "lint": "eslint .",
+    "test": "node --test \"tests/unitaires/*.test.js\"",
+    "essai": "node tests/navigateur/essai.mjs",
+    "agent": "node outils/simulateur/agent.mjs",
+    "simulateur": "node outils/simulateur/installer.mjs",
+    "paquet": "node outils/paquet.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/chrome": "0.3.10",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "typescript": "7.1.2"
+  }
+}

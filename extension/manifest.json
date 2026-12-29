@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "SituLab",
+  "version": "0.1.1",
+  "description": "Partage à vos agents, sous votre contrôle, la vue et le diagnostic des pages ouvertes.",
+  "homepage_url": "https://situememoring.com",
+  "minimum_chrome_version": "138",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAti3nFFeS215UFx634rzzk/UgtjADX/URYCOdwy30CJCfWftCe88zOAkT/RATDdoegvDx8lQyUUD8xfFwL7X1RjQkJNRVfaVv145P6ZIAn6FMgNbjvBY3OvY/yRIEhPAAJYwj4Mfyvl4A3B/GXgRxE7aiz4xk4R16b3lHIrYLt0Xd9b2fRhUVJmO5P+NQMwg1VORjnvM70iXt5dhAPQB+aRhTVmCuuZe/9Y1Jizg1cvuNM/D6zFXxhlJzv/G/H9vSM14E4WdBs0GdkVnD8zaeM6L7bAej4O+1ihEWisKL51+lRjsOQu1xtGpHxzWxYGfcvnOITGo7q4A5GdeuEkIjQQIDAQAB",
+  "incognito": "not_allowed",
+  "icons": {
+    "16": "icones/situlab-16.png",
+    "32": "icones/situlab-32.png",
+    "48": "icones/situlab-48.png",
+    "128": "icones/situlab-128.png"
+  },
+  "action": {
+    "default_popup": "src/vues/panneau/panneau.html",
+    "default_title": "SituLab",
+    "default_icon": {
+      "16": "icones/situlab-16.png",
+      "32": "icones/situlab-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/fond/index.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "src/vues/reglages/reglages.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "alarms",
+    "debugger",
+    "nativeMessaging",
+    "scripting",
+    "storage",
+    "tabGroups",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

@@ -1,0 +1,182 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 APCOM Solutions SA */
+
+:root {
+  color-scheme: dark light;
+  --fond: #0b0d11;
+  --surface: #14171d;
+  --relief: #1b1f27;
+  --creux: #0f1216;
+  --trait: #262b34;
+  --trait-fort: #3a414d;
+  --texte: #eceef1;
+  --texte-doux: #a3aab4;
+  --texte-faible: #838b97;
+  --accent: #6ba1f7;
+  --accent-encre: #0c1118;
+  --bleu: #5ea2e8;
+  --vert: #4cc08a;
+  --ambre: #e0a252;
+  --rouge: #ec7d8c;
+  --gris: #8a9098;
+  --lueur: 0 0 24px color-mix(in srgb, var(--teinte, var(--accent)) 26%, transparent);
+  --sans: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: "Cascadia Code", ui-monospace, Consolas, monospace;
+  --vif: 140ms cubic-bezier(.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --fond: #f3f5f8;
+    --surface: #ffffff;
+    --relief: #edf0f5;
+    --creux: #f7f8fb;
+    --trait: #dde2e9;
+    --trait-fort: #b9c1cd;
+    --texte: #16181c;
+    --texte-doux: #4d545e;
+    --texte-faible: #666e79;
+    --accent: #2f6fc0;
+    --accent-encre: #ffffff;
+    --bleu: #2b74bd;
+    --vert: #1f7f53;
+    --ambre: #96590c;
+    --rouge: #bd3447;
+    --gris: #6b7178;
+    --lueur: 0 6px 18px color-mix(in srgb, var(--teinte, var(--accent)) 16%, transparent);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--fond); scrollbar-width: thin; scrollbar-color: var(--trait-fort) transparent; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 13px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-size: .92em; }
+.doux { color: var(--texte-doux); }
+.faible { color: var(--texte-faible); font-size: 12px; }
+.t-gris { --teinte: var(--gris); }
+.t-bleu { --teinte: var(--bleu); }
+.t-vert { --teinte: var(--vert); }
+.t-ambre { --teinte: var(--ambre); }
+.t-rouge { --teinte: var(--rouge); }
+
+/* Cartes */
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  padding: 14px;
+}
+.carte > h2 { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+
+/* Boutons */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 34px; padding: 0 14px;
+  border: 1px solid var(--trait-fort); border-radius: 9px;
+  background: var(--relief); font-weight: 550; cursor: pointer;
+  transition: background var(--vif), border-color var(--vif), box-shadow var(--vif), opacity var(--vif);
+}
+.bouton:hover:not(:disabled) { border-color: var(--texte-faible); }
+.bouton:active:not(:disabled) { transform: translateY(1px); }
+.bouton:disabled { opacity: .45; cursor: default; }
+.bouton.principal { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.bouton.principal:hover:not(:disabled) { box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent); }
+.bouton.danger { color: var(--rouge); }
+.bouton.danger:hover:not(:disabled) { border-color: var(--rouge); }
+.bouton.discret { background: none; border-color: transparent; color: var(--texte-doux); padding: 0 8px; }
+.bouton.discret:hover:not(:disabled) { color: var(--texte); background: var(--relief); }
+.bouton.plein { width: 100%; }
+.rangee { display: flex; gap: 8px; align-items: center; }
+.rangee > .large { flex: 1; }
+
+/* Choix en segments */
+.segments { border: 0; padding: 0; margin: 0; min-width: 0; }
+.segments legend { padding: 0; margin-bottom: 5px; font-size: 12px; color: var(--texte-faible); }
+.segments .choix {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  background: var(--creux); border: 1px solid var(--trait); border-radius: 9px; padding: 2px;
+}
+.segments label { position: relative; cursor: pointer; text-align: center; }
+.segments input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.segments span {
+  display: block; padding: 5px 6px; border-radius: 7px; color: var(--texte-doux);
+  white-space: nowrap; transition: background var(--vif), color var(--vif);
+}
+.segments label:hover span { color: var(--texte); }
+.segments input:checked + span {
+  background: var(--relief); color: var(--texte); font-weight: 550;
+  box-shadow: inset 0 0 0 1px var(--trait-fort);
+}
+.segments input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Interrupteur */
+.interrupteur { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.interrupteur input {
+  appearance: none; flex: none; width: 32px; height: 18px; margin: 0; border-radius: 99px;
+  background: var(--creux); border: 1px solid var(--trait-fort); position: relative; cursor: pointer;
+  transition: background var(--vif), border-color var(--vif);
+}
+.interrupteur input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--texte-doux); transition: transform var(--vif), background var(--vif);
+}
+.interrupteur .faible { display: block; }
+.interrupteur input:checked { background: var(--accent); border-color: var(--accent); }
+.interrupteur input:checked::after { transform: translateX(14px); background: var(--accent-encre); }
+
+/* Robot : même code que la barre d'outils */
+.robot {
+  flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  color: var(--teinte); border: 2px solid transparent; transition: box-shadow 240ms, background 240ms, color 240ms;
+}
+.robot svg { width: 28px; height: 28px; }
+.robot.contour { border-color: var(--teinte); box-shadow: var(--lueur); }
+.robot.pleine { background: var(--teinte); color: var(--accent-encre); box-shadow: var(--lueur); }
+.robot.nue { background: var(--relief); }
+
+/* Témoin de liaison */
+.temoin { display: inline-flex; align-items: center; gap: 7px; color: var(--texte-doux); font-size: 12px; }
+.temoin::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teinte);
+  box-shadow: 0 0 10px var(--teinte);
+}
+.temoin.actif::before { animation: battre 1.4s ease-in-out infinite; }
+
+/* Étapes d'un travail */
+.etapes { display: grid; gap: 0; }
+.etapes li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; position: relative; padding-bottom: 8px; color: var(--texte-faible); }
+.etapes li:last-child { padding-bottom: 0; }
+.etapes li:not(:last-child)::before {
+  content: ""; position: absolute; left: 8px; top: 16px; bottom: -3px; width: 1px; background: var(--trait-fort);
+}
+.etapes .point { width: 9px; height: 9px; margin: 5px 4px; border-radius: 50%; border: 1.5px solid var(--trait-fort); background: var(--surface); z-index: 1; }
+.etapes .faite { color: var(--texte-doux); }
+.etapes .faite .point { background: var(--vert); border-color: var(--vert); }
+.etapes .encours { color: var(--texte); }
+.etapes .encours .point { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); animation: battre 1s ease-in-out infinite; }
+.etapes .echec { color: var(--rouge); }
+.etapes .echec .point { background: var(--rouge); border-color: var(--rouge); }
+.etapes small { display: block; font-size: 11.5px; color: var(--texte-faible); line-height: 1.35; }
+
+.avis {
+  display: grid; gap: 8px; padding: 10px 12px; border-radius: 10px; color: var(--texte);
+  background: color-mix(in srgb, var(--teinte) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--teinte) 38%, transparent);
+}
+.avis strong { font-weight: 600; }
+
+@keyframes battre { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
