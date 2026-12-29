@@ -2,7 +2,7 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/). Versions : [SemVer](https://semver.org/lang/fr/).
 
-## [0.1.1] - 2026-12-29
+## [0.1.1] - 2026-12-29, version ALPHA
 
 ### Corrigé
 
@@ -13,12 +13,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/). Versions : [SemVer]
 ### Modifié
 
 - Présentation du dépôt, guide de contribution et code de conduite.
+- Archive accompagnée de la licence, reproductible et signée par apcom.
 
 ### Sécurité
 
 - Le relevé d'un accord « une fois » se limite au site accordé et s'efface après la lecture.
 
-## [0.1.0] - 2026-12-29
+## [0.1.0] - 2026-12-29, version ALPHA, non publiée
 
 Première version. Lecture seule.
 
