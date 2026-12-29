@@ -1,17 +1,27 @@
-# SituLab pour Grand-Désert
+<p align="center">
+  <img src="extension/icones/situlab-128.png" alt="SituLab" width="88">
+</p>
 
-[![ci](https://github.com/Apcom-Solutions-SA/situlab-nav/actions/workflows/ci.yml/badge.svg)](https://github.com/Apcom-Solutions-SA/situlab-nav/actions/workflows/ci.yml)
+<h1 align="center">SituLab pour Grand-Désert</h1>
 
-**Vos agents demandent une page web, vous décidez.** Extension du navigateur [Grand-Désert](https://grand-desert.ch), reliée au [SituLab](https://github.com/Apcom-Solutions-SA/situlab) de votre poste. Elle transmet la vue et le diagnostic d'une page. Lecture seule.
+<p align="center">
+  <b>Vos agents demandent une page web, vous décidez.</b><br>
+  Extension du navigateur <a href="https://grand-desert.ch">Grand-Désert</a>, reliée au <a href="https://github.com/Apcom-Solutions-SA/situlab">SituLab</a> de votre poste.<br>
+  Elle transmet la vue et le diagnostic d'une page. Lecture seule.
+</p>
 
+<p align="center">
+  <a href="https://github.com/Apcom-Solutions-SA/situlab-nav/actions/workflows/ci.yml"><img src="https://github.com/Apcom-Solutions-SA/situlab-nav/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
+</p>
+
+> [!IMPORTANT]
 > **Version ALPHA**, pilote en cours. Des défauts sont possibles, le fonctionnement peut changer.
-
-© 2026 APCOM Solutions SA, licence Apache 2.0
+> L'extension demande SituLab 1.26, qui n'est pas encore publié.
 
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/img/demande.png" alt="Fenêtre de demande : adresse, raison, projet, portée, durée, puis autoriser ou refuser"><br><sub><b>Demande</b> : l'agent donne l'adresse et sa raison.</sub></td>
-<td width="50%" valign="top"><img src="docs/img/panneau.png" alt="Panneau de l'extension : accès en cours, partage de la page, étapes du partage"><br><sub><b>Panneau</b> : l'accès en cours, le partage et ses étapes.</sub></td>
+<td width="50%" valign="top"><img src="docs/img/panneau.png" alt="Panneau de l'extension : accès en cours et partage de la page"><br><sub><b>Panneau</b> : l'accès en cours et le partage de la page.</sub></td>
 </tr>
 </table>
 
@@ -19,10 +29,11 @@
 
 | | |
 |---|---|
-| Version | 0.1.1 ALPHA. Mise en ligne en préparation |
+| Version | [0.1.1 ALPHA](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/tag/v0.1.1) |
+| Archive | [`situlab-nav-0.1.1.zip`](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/download/v0.1.1/situlab-nav-0.1.1.zip), 85 Ko |
+| Signature d'apcom | [`SHA256SUMS.txt`](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/download/v0.1.1/SHA256SUMS.txt) et [`SHA256SUMS.txt.sig`](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/download/v0.1.1/SHA256SUMS.txt.sig) |
 | Navigateur | [Grand-Désert](https://grand-desert.ch), Windows |
-| SituLab | 1.26 ou plus récent, publication en préparation |
-| Authenticité | Archive signée par apcom |
+| SituLab | 1.26 ou plus récent |
 
 ### Vérifier
 
@@ -60,6 +71,8 @@ Pas de mise à jour automatique : une nouvelle version se télécharge et se con
 | Diagnostic complet | En-têtes et contenus des échanges en plus. La page est rechargée, la barre de débogage s'affiche, votre accord est demandé à chaque fois |
 
 Mots de passe, jetons, cartes, IBAN et en-têtes sensibles sont masqués avant l'envoi.
+
+<p align="center"><img src="docs/img/partage.png" alt="Étapes d'un partage : rechargement, lecture, image, diagnostic, masquage de deux éléments, envoi" width="440"></p>
 
 ## Vos décisions
 
@@ -119,6 +132,10 @@ npm run paquet      # archive de l'extension
 | [`docs/PROTOCOLE.md`](docs/PROTOCOLE.md) | Échanges avec SituLab |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versions |
 
+## Signaler un défaut
+
+[Ouvrir une issue](https://github.com/Apcom-Solutions-SA/situlab-nav/issues) avec la version de l'extension, de Grand-Désert et de SituLab, et les étapes pour reproduire. Aucun secret, aucune capture privée.
+
 ## Contribuer
 
 Flux de travail et contrôles : [`CONTRIBUTING.md`](CONTRIBUTING.md). Règles : [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Une vulnérabilité se signale en privé, jamais en issue publique : [`SECURITY.md`](SECURITY.md).
@@ -126,3 +143,5 @@ Flux de travail et contrôles : [`CONTRIBUTING.md`](CONTRIBUTING.md). Règles : 
 ## Licence
 
 Logiciel libre sous licence Apache 2.0 : [`LICENSE`](LICENSE) et [`NOTICE`](NOTICE). « SituLab », « Grand-Désert » et leurs logos sont des marques d'APCOM Solutions SA, non couvertes par la licence (section 6, « Trademarks »).
+
+© 2026 APCOM Solutions SA, sous licence Apache 2.0.
