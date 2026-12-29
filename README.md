@@ -16,7 +16,7 @@
 
 > [!IMPORTANT]
 > **Version ALPHA**, pilote en cours. Des défauts sont possibles, le fonctionnement peut changer.
-> L'extension demande SituLab 1.26, qui n'est pas encore publié.
+> L'extension demande [SituLab 1.26.1](https://github.com/Apcom-Solutions-SA/situlab/releases/latest) ou plus récent.
 
 <table>
 <tr>
@@ -32,8 +32,8 @@
 | Version | [0.1.1 ALPHA](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/tag/v0.1.1) |
 | Archive | [`situlab-nav-0.1.1.zip`](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/download/v0.1.1/situlab-nav-0.1.1.zip), 85 Ko |
 | Signature d'apcom | [`SHA256SUMS.txt`](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/download/v0.1.1/SHA256SUMS.txt) et [`SHA256SUMS.txt.sig`](https://github.com/Apcom-Solutions-SA/situlab-nav/releases/download/v0.1.1/SHA256SUMS.txt.sig) |
-| Navigateur | [Grand-Désert](https://grand-desert.ch), Windows |
-| SituLab | 1.26 ou plus récent |
+| Navigateur | [Grand-Désert](https://grand-desert.ch), Windows et Linux |
+| SituLab | [1.26.1](https://github.com/Apcom-Solutions-SA/situlab/releases/latest) ou plus récent, sur le même poste |
 
 ### Vérifier
 
@@ -113,7 +113,7 @@ L'extension n'ouvre aucune connexion réseau et ne parle qu'au SituLab du poste.
 - **Masquage par formes.** Un secret sans forme reconnaissable peut passer.
 - **Diagnostic simple.** Certaines erreurs de console arrivent sans leur emplacement dans le code. Le diagnostic complet le donne.
 - **Démarrage.** L'extension a manqué un démarrage lors d'essais automatisés, cause inconnue. Non reproduit avec l'installation décrite ici : 5 démarrages sur 5.
-- **Linux.** Non vérifié à ce jour.
+- **Linux.** À partir de SituLab 1.26.1. La liaison avec SituLab a été essayée sous Ubuntu 22.04. L'appairage et la lecture d'une page n'ont pas encore été essayés.
 
 ## Développer
 
